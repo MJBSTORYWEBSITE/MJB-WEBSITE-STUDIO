@@ -486,15 +486,33 @@ var _grup=function(list,kosong,kartuFn){
   +'<summary style="cursor:pointer;font-weight:900;font-size:14px;color:#fff;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px">'
   +'<span>'+escHtml(_judul)+(_waJudul?' <span style="display:block;font-size:12px;color:#9CA3AF;font-weight:700">'+escHtml(_waJudul)+'</span>':'')+_badge+'</span>'
   +'<span style="flex-shrink:0;background:#1565D8;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px">'+g[k].length+' pesanan</span></summary>'
-  +'<div style="margin-top:12px">'+g[k].slice().reverse().map(function(o,idx){
-      var b=String(o.items||"Produk").split(", ").filter(Boolean);
-      var judul=b.length>1?(b[0]+" + "+(b.length-1)+" produk lainnya"):b[0];
-      var st=o.downloaded?'<span style="color:#4ADE80">Sudah Download</span>':(o.unlocked?'<span style="color:#FACC15">Sudah Dibuka</span>':'<span style="color:#F87171">Terkunci</span>');
-      return '<details '+(_cari?"open":"")+' style="background:#1F2937;border:1px solid #374151;border-radius:12px;padding:10px 12px;margin-bottom:8px">'
-      +'<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#fff">'
-      +'<span>'+(idx+1)+'. '+escHtml(judul)+'</span><span style="flex-shrink:0;font-size:11px">'+st+'</span></summary>'
-      +'<div style="margin-top:10px">'+(kartuFn||_kartu)(o)+'</div></details>';
-    }).join("")+'</div></details>';
+  +(kartuFn?'<button data-pulihkan-semua="'+escHtml(k)+'" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:0;font-weight:900;background:#16A34A;color:#fff">Pulihkan Semua ('+g[k].length+')</button>':'<button data-hapus-semua="'+escHtml(k)+'" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:1px solid #DC2626;font-weight:900;background:transparent;color:#F87171">Hapus Semua Daftar Pesanan ('+g[k].length+')</button>')
+  +'<div style="margin-top:12px">'+(function(){
+      var _waktu=function(o){var w=o.time||o.at||o.createdAt||o.date||o.id;var d=new Date(typeof w==="number"?w:w);return isNaN(d)?null:d};
+      var _list=g[k].slice().sort(function(a,b){var da=_waktu(a),db=_waktu(b);return (db?db.getTime():0)-(da?da.getTime():0)});
+      var _grupTgl={},_urutTgl=[];
+      _list.forEach(function(o){var d=_waktu(o);var key=d?d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate():"tanpa";if(!_grupTgl[key]){_grupTgl[key]={d:d,list:[]};_urutTgl.push(key)}_grupTgl[key].list.push(o)});
+      var _hariIni=new Date();var _kemarin=new Date();_kemarin.setDate(_kemarin.getDate()-1);
+      var _samaHari=function(d,x){return d&&d.getFullYear()===x.getFullYear()&&d.getMonth()===x.getMonth()&&d.getDate()===x.getDate()};
+      var _no=0;
+      return _urutTgl.map(function(key,gi){
+        var d=_grupTgl[key].d;
+        var tgl=d?d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"Tanggal tidak diketahui";
+        var label=gi===0?("Terbaru"+(_samaHari(d,_hariIni)?" \u2022 Hari Ini":"")+" \u2022 "+tgl):(_samaHari(d,_kemarin)?("Kemarin \u2022 "+tgl):tgl);
+        var kepala='<div style="font-size:12px;font-weight:900;color:'+(gi===0?"#93C5FD":"#9CA3AF")+';margin:'+(gi===0?"0":"14px")+' 0 8px">'+escHtml(label)+' ('+_grupTgl[key].list.length+')</div>';
+        return kepala+_grupTgl[key].list.map(function(o){
+          _no++;
+          var b=String(o.items||"Produk").split(", ").filter(Boolean);
+          var judul=b.length>1?(b[0]+" + "+(b.length-1)+" produk lainnya"):b[0];
+          var st=o.downloaded?'<span style="color:#4ADE80">Sudah Download</span>':(o.unlocked?'<span style="color:#FACC15">Sudah Dibuka</span>':'<span style="color:#F87171">Terkunci</span>');
+          var dd=_waktu(o);var jam=dd?dd.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",":")+" WIB":"";
+          return '<details '+(_cari?"open":"")+' style="background:#1F2937;border:1px solid #374151;border-radius:12px;padding:10px 12px;margin-bottom:8px">'
+          +'<summary style="cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;color:#fff">'
+          +'<span>'+_no+'. '+escHtml(judul)+(jam?' <span style="display:block;font-size:11px;color:#9CA3AF;font-weight:700">'+jam+'</span>':'')+'</span><span style="flex-shrink:0;font-size:11px">'+st+'</span></summary>'
+          +'<div style="margin-top:10px">'+(kartuFn||_kartu)(o)+'</div></details>';
+        }).join("");
+      }).join("");
+    })()+'</div></details>';
  }).join("");
 };
 var _kartuHapus=function(o){return '<div style="background:#1F2937;border:1px solid #374151;border-radius:14px;padding:14px;opacity:.85"><b>'+escHtml(o.items||"Pesanan")+'</b><div style="font-size:12px;color:#9CA3AF;margin-top:4px">'+escHtml(o.name||"")+' \u2022 '+escHtml(o.wa||"")+'</div><div style="color:#93C5FD;font-weight:900;margin-top:4px">'+escHtml(o.total||"")+'</div><div style="font-size:11px;color:#93C5FD;margin-top:6px">Disembunyikan dari admin, di HP pembeli tetap ada</div><div style="display:flex;gap:8px;margin-top:10px"><button data-restoreorder="'+o.id+'" style="flex:1;padding:12px;border-radius:12px;border:0;font-weight:900;background:#16A34A;color:#fff">Pulihkan</button><button data-delperm="'+o.id+'" style="flex:1;padding:12px;border-radius:12px;border:0;font-weight:900;background:#1565D8;color:#fff">Hapus Permanen</button></div></div>'};
@@ -7544,9 +7562,9 @@ function tampil(){
  +'<div style="font-weight:900;font-size:19px;margin-bottom:6px">Perhatikan Bukti Pembayaran</div>'
  +'<div style="font-size:13px;color:#555;margin-bottom:14px">Setelah bayar, upload bukti yang <b>Benar</b>. Bukti yang Salah akan ditolak dan tombol tidak terbuka.</div>'
  +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">'
- +'<div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">1. Salah ❌</div><div style="position:relative"><img src="'+SALAH+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 14px;font-size:19px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Halaman Terbayar saja, jangan upload ini</div></div>'
- +'<div style="flex:1"><div style="font-weight:900;color:#16A34A;margin-bottom:4px;font-size:12px">2. Benar ✅</div><div style="position:relative"><img src="'+BENAR+'" style="width:100%;border-radius:12px;border:3px solid #16A34A;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#16A34A;border:5px solid #16A34A;border-radius:10px;padding:2px 14px;font-size:17px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">BENAR</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Tekan DETAIL TRANSAKSI dulu, screenshot halaman ini</div></div>'
- +'<div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">3. Gambar di Edit ❌</div><div style="position:relative"><img src="'+EDIT+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 12px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">EDITAN</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Nominal atau tulisan hasil editan, tetap ditolak</div></div><div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">4. Screenshot Toko ❌</div><div style="position:relative"><img src="'+TOKO+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 10px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Screenshot halaman toko ini, bukan bukti DANA</div></div><div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">5. Bukti Lama ❌</div><div style="position:relative"><img src="'+LAMA+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 10px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Tanggal lama atau bukti punya orang lain</div></div><div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">6. Foto Layar ❌</div><div style="position:relative"><img src="'+BURAM+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 10px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Foto layar pakai HP lain, buram dan miring</div></div></div>'
+ +'<div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">1. Salah <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="display:inline-block;vertical-align:-0.12em"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="position:relative"><img src="'+SALAH+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 14px;font-size:19px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Halaman Terbayar saja, jangan upload ini</div></div>'
+ +'<div style="flex:1"><div style="font-weight:900;color:#16A34A;margin-bottom:4px;font-size:12px">2. Benar <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.12em"><path d="M4 12.5l5 5L20 6.5"/></svg></div><div style="position:relative"><img src="'+BENAR+'" style="width:100%;border-radius:12px;border:3px solid #16A34A;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#16A34A;border:5px solid #16A34A;border-radius:10px;padding:2px 14px;font-size:17px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">BENAR</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Tekan DETAIL TRANSAKSI dulu, screenshot halaman ini</div></div>'
+ +'<div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">3. Gambar di Edit <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="display:inline-block;vertical-align:-0.12em"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="position:relative"><img src="'+EDIT+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 12px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">EDITAN</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Nominal atau tulisan hasil editan, tetap ditolak</div></div><div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">4. Screenshot Toko <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="display:inline-block;vertical-align:-0.12em"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="position:relative"><img src="'+TOKO+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 10px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Screenshot halaman toko ini, bukan bukti DANA</div></div><div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">5. Bukti Lama <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="display:inline-block;vertical-align:-0.12em"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="position:relative"><img src="'+LAMA+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 10px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Tanggal lama atau bukti punya orang lain</div></div><div style="flex:1"><div style="font-weight:900;color:#DC2626;margin-bottom:4px;font-size:12px">6. Foto Layar <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="display:inline-block;vertical-align:-0.12em"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="position:relative"><img src="'+BURAM+'" style="width:100%;border-radius:12px;border:3px solid #DC2626;display:block"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none"><span style="transform:rotate(-24deg);color:#DC2626;border:5px solid #DC2626;border-radius:10px;padding:2px 10px;font-size:16px;font-weight:900;letter-spacing:1px;background:rgba(255,255,255,.55)">SALAH</span></div></div><div style="font-size:11px;color:#666;margin-top:5px">Foto layar pakai HP lain, buram dan miring</div></div></div>'
  +'<button id="mjbInfoMengerti" style="width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;background:#1565D8;color:#fff;font-weight:900;font-size:16px">Mengerti</button>'
  +'</div>';
  document.body.appendChild(d);
@@ -7609,7 +7627,7 @@ function cekAdmin(){
 if(admin&&window.MutationObserver)new MutationObserver(cekAdmin).observe(admin,{attributes:true,attributeFilter:["class"]});
 setInterval(function(){if(admin&&admin.classList.contains("open"))tampil()},20000);
 cekAdmin();
-})();</script><script>document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-restoreorder]"):null;if(!b)return;var id=b.getAttribute("data-restoreorder");if(!confirm("Pulihkan pesanan ini? Pesanan akan balik ke daftar pesanan."))return;var RT="https://mjb-shop-2-f4bb1-default-rtdb.asia-southeast1.firebasedatabase.app";function qs(){return window.mjbAuthQS?window.mjbAuthQS():""}function selesai(){window.mjbDeletedOrdersList=(window.mjbDeletedOrdersList||[]).filter(function(x){return String(x.id)!==String(id)});try{var k=JSON.parse(localStorage.getItem("mjb_deleted_orders")||"[]");localStorage.setItem("mjb_deleted_orders",JSON.stringify(k.filter(function(x){return String(x)!==String(id)})))}catch(e2){}try{mjbNotifSukses("✅ Pesanan dipulihkan")}catch(e3){}if(window.mjbOnlineSync)window.mjbOnlineSync();setTimeout(function(){if(window.renderAdmin)window.renderAdmin()},800)}function pulihkan(o){if(!o||typeof o!=="object"){alert("Data pesanan ini sudah tidak lengkap, tidak bisa dipulihkan.");return}fetch(RT+"/orders/"+id+".json"+qs(),{method:"PUT",body:JSON.stringify(o)}).then(function(r){if(!r.ok)return fetch(RT+"/orders/"+id+".json",{method:"PUT",body:JSON.stringify(o)})}).then(function(){return fetch(RT+"/deletedOrders/"+id+".json"+qs(),{method:"DELETE"}).then(function(r){if(!r.ok)return fetch(RT+"/deletedOrders/"+id+".json",{method:"DELETE"})})}).then(selesai).catch(function(){alert("Gagal memulihkan, cek internet lalu coba lagi.")})}var o=null;(window.mjbDeletedOrdersList||[]).forEach(function(x){if(String(x.id)===String(id))o=x});if(o)pulihkan(o);else fetch(RT+"/deletedOrders/"+id+".json"+qs()).then(function(r){return r.json()}).then(pulihkan).catch(function(){alert("Gagal memulihkan, cek internet lalu coba lagi.")})});</script><script>(function(){
+})();</script><script>document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("[data-restoreorder]"):null;if(!b)return;var id=b.getAttribute("data-restoreorder");if(!confirm("Pulihkan pesanan ini? Pesanan akan balik ke daftar pesanan."))return;var RT="https://mjb-shop-2-f4bb1-default-rtdb.asia-southeast1.firebasedatabase.app";function qs(){return window.mjbAuthQS?window.mjbAuthQS():""}function selesai(){window.mjbDeletedOrdersList=(window.mjbDeletedOrdersList||[]).filter(function(x){return String(x.id)!==String(id)});try{var k=JSON.parse(localStorage.getItem("mjb_deleted_orders")||"[]");localStorage.setItem("mjb_deleted_orders",JSON.stringify(k.filter(function(x){return String(x)!==String(id)})))}catch(e2){}try{mjbNotifSukses('<svg viewBox='0 0 24 24' width='1em' height='1em' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' style='display:inline-block;vertical-align:-0.12em'><path d='M4 12.5l5 5L20 6.5'/></svg> Pesanan dipulihkan')}catch(e3){}if(window.mjbOnlineSync)window.mjbOnlineSync();setTimeout(function(){if(window.renderAdmin)window.renderAdmin()},800)}function pulihkan(o){if(!o||typeof o!=="object"){alert("Data pesanan ini sudah tidak lengkap, tidak bisa dipulihkan.");return}fetch(RT+"/orders/"+id+".json"+qs(),{method:"PUT",body:JSON.stringify(o)}).then(function(r){if(!r.ok)return fetch(RT+"/orders/"+id+".json",{method:"PUT",body:JSON.stringify(o)})}).then(function(){return fetch(RT+"/deletedOrders/"+id+".json"+qs(),{method:"DELETE"}).then(function(r){if(!r.ok)return fetch(RT+"/deletedOrders/"+id+".json",{method:"DELETE"})})}).then(selesai).catch(function(){alert("Gagal memulihkan, cek internet lalu coba lagi.")})}var o=null;(window.mjbDeletedOrdersList||[]).forEach(function(x){if(String(x.id)===String(id))o=x});if(o)pulihkan(o);else fetch(RT+"/deletedOrders/"+id+".json"+qs()).then(function(r){return r.json()}).then(pulihkan).catch(function(){alert("Gagal memulihkan, cek internet lalu coba lagi.")})});</script><script>(function(){
 var CUTOFF=1797919353383;
 function ownIds(){try{return JSON.parse(localStorage.getItem("mjb_own_order_ids")||"[]")}catch(e){return[]}}
 function simpanId(id){try{if(localStorage.getItem("mjb_visitor_exclude")==="1")return;var a=ownIds();if(a.indexOf(String(id))<0){a.push(String(id));localStorage.setItem("mjb_own_order_ids",JSON.stringify(a.slice(-200)))}}catch(e){}}
@@ -7842,5 +7860,92 @@ window.fetch=function(url,opt){
  return p;
 };
 })();
+</script>
+<script id="mjbSimpenNamaWA">
+(function(){
+ function isi(){
+  var n=document.getElementById('buyerName'),w=document.getElementById('buyerWA');
+  if(!n||!w)return;
+  var sn=localStorage.getItem('mjb_buyer_name')||'',sw=localStorage.getItem('mjb_buyer_wa')||localStorage.getItem('mjb_last_wa')||'';
+  if(sn&&!n.value)n.value=sn;
+  if(sw&&!w.value)w.value=sw;
+  function simpen(){
+   if(n.value.trim())localStorage.setItem('mjb_buyer_name',n.value.trim());
+   if(w.value.trim()){localStorage.setItem('mjb_buyer_wa',w.value.trim());localStorage.setItem('mjb_last_wa',w.value.trim());}
+  }
+  n.addEventListener('input',simpen);w.addEventListener('input',simpen);
+  n.addEventListener('change',simpen);w.addEventListener('change',simpen);
+  document.addEventListener('click',function(e){
+   if(e.target&&e.target.closest&&e.target.closest('#btnCheckout,#btnPaid'))simpen();
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',isi);else isi();
+ setInterval(isi,2000);
+})();
+</script>
+<script id="mjbSinkronPengaturan">
+(function(){
+ try{
+  var RT="https://mjb-shop-2-f4bb1-default-rtdb.asia-southeast1.firebasedatabase.app";
+  var sigTerakhir=null;
+  function bersih(o){
+   var c={};for(var k in o){if(k==="pin")continue;if(k==="qrisImg"&&o[k]&&o[k].length>500000)continue;c[k]=o[k]}return c;
+  }
+  function adminMasuk(){
+   try{var s=JSON.parse(localStorage.getItem("mjb_session")||"null");return !!(s&&s.role==="admin")}catch(e){return false}
+  }
+  function terapkan(){
+   try{if(typeof renderBuyer==="function")renderBuyer()}catch(e){}
+   try{if(typeof applyFont==="function")applyFont()}catch(e){}
+  }
+  // Ambil pengaturan dari server
+  fetch(RT+"/settingsToko.json").then(function(r){return r.json()}).then(function(d){
+   if(!d||typeof d!=="object")return;
+   try{
+    if(typeof settings!=="undefined"){for(var k in d){settings[k]=d[k]}}
+    var lokal={};try{lokal=JSON.parse(localStorage.getItem("mjb_settings")||"{}")}catch(e){}
+    for(var k2 in d){lokal[k2]=d[k2]}
+    localStorage.setItem("mjb_settings",JSON.stringify(lokal));
+    sigTerakhir=JSON.stringify(bersih(lokal));
+    terapkan();
+   }catch(e){}
+  }).catch(function(){});
+  // Kirim ke server kalo admin ngubah pengaturan
+  setInterval(function(){
+   try{
+    if(!adminMasuk())return;
+    var lokal=JSON.parse(localStorage.getItem("mjb_settings")||"{}");
+    var sig=JSON.stringify(bersih(lokal));
+    if(sigTerakhir===null){sigTerakhir=sig;return}
+    if(sig===sigTerakhir)return;
+    sigTerakhir=sig;
+    var body=sig;
+    fetch(RT+"/settingsToko.json"+(window.mjbAuthQS?window.mjbAuthQS():""),{method:"PUT",body:body}).then(function(r){
+     if(!r.ok)return fetch(RT+"/settingsToko.json",{method:"PUT",body:body});
+    }).catch(function(){sigTerakhir=null});
+   }catch(e){}
+  },3000);
+ }catch(e){}
+})();
+</script>
+<script id="mjbHapusPulihkanSemua">
+document.addEventListener("click",function(e){
+ var b=e.target&&e.target.closest?e.target.closest("[data-hapus-semua],[data-pulihkan-semua]"):null;
+ if(!b)return;
+ e.preventDefault();e.stopPropagation();
+ var hapus=b.hasAttribute("data-hapus-semua");
+ var kunci=hapus?b.getAttribute("data-hapus-semua"):b.getAttribute("data-pulihkan-semua");
+ var pisah=kunci.split("|");var nama=pisah[0]||"";var wa=pisah.slice(1).join("|")||"";
+ if(!confirm(hapus?("Hapus semua daftar pesanan "+nama+"? Pesanannya pindah ke tempat pesanan dihapus, bisa dipulihkan lagi."):("Pulihkan semua pesanan "+nama+"? Semua balik ke daftar pesanan.")))return;
+ try{
+  var orders=[];try{orders=JSON.parse(localStorage.getItem("mjb_orders")||"[]")}catch(x){}
+  var ids=orders.filter(function(o){return (o.name||"Tanpa Nama")===nama&&(o.wa||"")===wa}).map(function(o){return String(o.id)});
+  var hid=[];try{hid=JSON.parse(localStorage.getItem("mjb_admin_hidden_orders")||"[]")}catch(x){}
+  if(hapus){ids.forEach(function(id){if(hid.indexOf(id)<0)hid.push(id)})}
+  else{hid=hid.filter(function(id){return ids.indexOf(String(id))<0})}
+  localStorage.setItem("mjb_admin_hidden_orders",JSON.stringify(hid));
+ }catch(x){}
+ try{if(typeof renderAdmin==="function")renderAdmin();else location.reload()}catch(x){location.reload()}
+});
 </script>
 </body></html>
