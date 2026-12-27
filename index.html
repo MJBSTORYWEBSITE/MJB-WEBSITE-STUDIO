@@ -409,7 +409,7 @@ function openHelp(){ closeAll(); var box=$("aiChatBox"); if(box&&!box.innerHTML)
 function aiProductInfo(){ var list=products.filter(function(x){return x.active!==false}); var free=list.filter(function(x){return !!x.free}); var disc=list.filter(function(x){return effDisc(x)>0}); var s="Daftar produk di MJB SHOP:\n"; list.slice(0,20).forEach(function(pp){ s+="- "+(pp.name||"")+" : "+(pp.free?"GRATIS / FREE":("Rp "+rp(effPrice(pp))))+(effDisc(pp)>0?" (DISKON "+effDisc(pp)+"%)":"")+"\n"; }); s+="\nProduk Free: "+free.length+" produk. Produk Diskon: "+disc.length+" produk."; return s; }
 function aiOfflineReply(q){ var l=q.toLowerCase(); if(l.indexOf("joke")!==-1||l.indexOf("lucu")!==-1||l.indexOf("bercanda")!==-1||l.indexOf("ketawa")!==-1) return "Silakan disimak \u{1f602} Kenapa MIDI tidak pernah galau? Karena dia selalu ON-BEAT! Silakan tulis saja 'joke lagi' jika mau yang lebih garing."; if(l.indexOf("joke lagi")!==-1) return "Kenapa preset selalu percaya diri? Karena dia sudah di-SAVE, tidak kayak Anda yang belum di-save sama pasangan \u{1f602}\u{1f602}"; if(l.indexOf("halo")!==-1||l.indexOf("hai")!==-1||l.indexOf("hello")!==-1||l.indexOf("hi")!==-1||l==="apalah"||l.indexOf("apalah")!==-1) return "Woy halo ! Masih di sini kami, tidak kemana-mana \u{1f60e} Tanya apa saja bebas, silakan. Mau soal toko, mau joke, mau belajar Inggris, mau curhat juga boleh. Silakan berbincang dengan kami."; if(l.indexOf("inggris")!==-1||l.indexOf("english")!==-1||l.indexOf("ielts")!==-1) return "Oke belajar Inggris gaya : 'Hello, how are you?' = 'Halo , apa kabar?' Coba Anda balas: 'I am fine, thank you.' Artinya 'Kami baik-baik saja, terima kasih.' Gampang kan? Mau lanjut? Tanya saja arti kata apa?"; if(l.indexOf("siapa")!==-1&&l.indexOf("Anda")!==-1) return "Kami AI MJB , robot paling di MJB SHOP \u{1f60e} Kami bisa bantu soal toko, bercanda, belajar Inggris, curhat, apa saja. Silakan berbincang dengan sopan."; if(l.indexOf("gabut")!==-1||l.indexOf("bosen")!==-1||l.indexOf("bosan")!==-1) return " Apakah Anda sedang memiliki waktu luang \u{1f602} Silakan berbincang dengan kami. Mau kami ceritain lelucon, ajarin Inggris, atau kami kasih tau produk Free yang gratis? Pilih dah."; if(l.indexOf("terima kasih")!==-1||l.indexOf("terima kasih")!==-1||l.indexOf("thanks")!==-1) return "Sama-sama ! \u{1f60e} Seneng kami bisa bantu. Eh btw cek produk Free-nya dulu, gratis lho, rugi jika tidak diambil."; if(l.indexOf("beli")!==-1||l.indexOf("checkout")!==-1||l.indexOf("pesan")!==-1||l.indexOf("order")!==-1) return "Cara belinya gampang sekali : 1. Pilih produk, tekan Beli / + Keranjang. 2. Checkout, bayar via QRIS (MJB SHOP.ID FLM MIDI). 3. Upload bukti bayar, tunggu Admin buka download. 4. Download di menu Pesanan (hanya 1x ya, jangan sampe gagal). Mau kami kasih tau yang lagi diskon / Free?"; if(l.indexOf("free")!==-1||l.indexOf("gratis")!==-1){ var fr=products.filter(function(x){return x.active!==false&&!!x.free}); if(!fr.length) return "Untuk sekarang belum ada produk Free, cek lagi nanti ya. Atau cek tab Diskon, siapa tau ada yang lagi murah."; return "Produk Free yang ada sekarang:\n"+fr.map(function(pp){return "- "+(pp.name||"")+" (GRATIS)";}).join("\n")+"\nTinggal tekan Beli, langsung Rp 0, tidak perlu bayar."; } if(l.indexOf("diskon")!==-1||l.indexOf("promo")!==-1||l.indexOf("murah")!==-1){ var dc=products.filter(function(x){return x.active!==false&&effDisc(x)>0}); if(!dc.length) return "Untuk sekarang belum ada produk yang lagi diskon. Cek lagi nanti ya, atau tanya Admin via WhatsApp."; return "Yang lagi diskon sekarang:\n"+dc.map(function(pp){return "- "+(pp.name||"")+" DISKON "+effDisc(pp)+"% jadi Rp "+rp(effPrice(pp));}).join("\n"); } if(l.indexOf("download")!==-1||l.indexOf("unduh")!==-1) return "Cara download: abis bayar + upload bukti, tunggu Admin buka download. Jika sudah dibuka, buka menu Pesanan, tekan Download. Inget, download hanya 1x ya. Jika gagal, chat Admin via WhatsApp."; if(l.indexOf("bayar")!==-1||l.indexOf("qris")!==-1||l.indexOf("transfer")!==-1) return "Bayarnya via QRIS (MJB SHOP.ID FLM MIDI). Setelah pembayaran, jangan lupa upload bukti bayarnya di checkout ya, biar Admin bisa buka download Anda."; if(l.indexOf("stok")!==-1) return "Stoknya ada yang Unlimited (tidak habis-habis) ada yang terbatas. Jika produk yang Anda mau tulisannya habis, chat Admin saja, siapa tau bisa restock."; if(l.indexOf("harga")!==-1||l.indexOf("berapa")!==-1){ var li=products.filter(function(x){return x.active!==false}); if(!li.length) return "Belum ada produk, cek lagi nanti ya."; return "Daftar harga sekarang:\n"+li.slice(0,15).map(function(pp){return "- "+(pp.name||"")+" : "+(pp.free?"GRATIS":("Rp "+rp(effPrice(pp))));}).join("\n"); } if(l.indexOf("halo")!==-1||l.indexOf("hai")!==-1||l.indexOf("hi")!==-1||l.indexOf("selamat")!==-1) return "Halo! Selamat datang di MJB SHOP. Mau cari MIDI, Beat, Preset, Sample, atau yang Free? Tanya saja, aku bantuin cariin."; if(l.indexOf("admin")!==-1||l.indexOf("wa")!==-1||l.indexOf("whatsapp")!==-1) return "Mau chat Admin langsung? Tekan tombol hijau Chat Admin via WhatsApp di bawah chat ini ya, nanti langsung kebuka WA Admin."; if(l.indexOf("cara")!==-1) return "Mau tau cara apa? Cara beli, cara download, atau cara dapetin produk Free? Tulis saja, misal: Cara beli bagaimana?"; return "Woy silakan ! Kami bisa bantu soal toko, bercanda, Inggris, apa saja. Coba tanya: cara beli, produk Free, diskon, ceritain joke, atau ajari Inggris. Silakan berbincang dengan kami, kami siap membantu. \u{1f60e}"; }
 
-var aiSoundOn=true;
+var aiSoundOn=false;
 function aiSetStatus(t){ var s=$("aiStatus"); if(s) s.textContent=t; }
 function aiSetAvatar(mode){ var av=$("aiAvatar"); if(!av) return; av.classList.remove("talking","thinking"); if(mode) av.classList.add(mode); }
 function speakAI(text){ if(!aiSoundOn) return; try{ if(!("speechSynthesis" in window)) return; window.speechSynthesis.cancel(); var clean=text.replace(/\n/g," ").replace(/[*#]/g,"").slice(0,300); var u=new SpeechSynthesisUtterance(clean); u.lang="id-ID"; u.rate=1.05; u.pitch=1.1; u.onstart=function(){ aiSetAvatar("talking"); aiSetStatus("AI MJB lagi ngomong..."); }; u.onend=function(){ aiSetAvatar(""); aiSetStatus("AI MJB lagi standby, tanya saja!"); }; u.onerror=function(){ aiSetAvatar(""); }; window.speechSynthesis.speak(u); }catch(e){} }
@@ -8226,5 +8226,286 @@ document.addEventListener("click",function(e){
   pasang();setInterval(pasang,1000);
  }catch(e){}
 })();
+</script>
+<style id="mjbMochiCss">
+#mjbMochiBtn{position:fixed;right:12px;bottom:84px;z-index:9996;display:flex;align-items:center;gap:8px;background:#0B3D91;color:#fff;border:2px solid #fff;border-radius:999px;padding:6px 16px 6px 6px;font-weight:900;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+#mjbMochiBtn .mochiWrap{width:44px;height:44px}
+.mochiWrap svg{width:100%;height:100%;overflow:visible}
+.mochiBody{animation:mochiBob 2.2s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes mochiBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(.98,1.03)}}
+.mochiLid{animation:mochiBlink 4.2s infinite;transform-origin:50% 42%}
+@keyframes mochiBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.mochiPupil{transition:transform .35s ease}
+.mochiThink .mochiBody{animation:mochiThink .45s ease-in-out infinite}
+@keyframes mochiThink{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-3px)}}
+.mochiHappy .mochiBody{animation:mochiJump .5s ease 2}
+@keyframes mochiJump{0%,100%{transform:translateY(0) scale(1,1)}40%{transform:translateY(-10px) scale(.95,1.06)}70%{transform:translateY(0) scale(1.06,.92)}}
+#mjbMochiPage{position:fixed;inset:0;z-index:99997;background:#F3F7FD;display:none;flex-direction:column}
+#mjbMochiPage.open{display:flex}
+.mochiMsg{max-width:82%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.65;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.mochiMsg.ai{background:#fff;color:#111;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.mochiMsg.me{background:#1565D8;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.mochiDots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1565D8;margin:0 2px;animation:mochiDot 1s infinite}
+.mochiDots span:nth-child(2){animation-delay:.18s}.mochiDots span:nth-child(3){animation-delay:.36s}
+@keyframes mochiDot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+</style>
+<script id="mjbMochi">
+(function(){
+ try{
+  function mochiSVG(id){
+   return '<svg viewBox="0 0 100 100"><g class="mochiBody">'
+   +'<ellipse cx="50" cy="88" rx="26" ry="5" fill="rgba(0,0,0,.12)"/>'
+   +'<path d="M50 24 C78 24 92 42 92 60 C92 79 74 88 50 88 C26 88 8 79 8 60 C8 42 22 24 50 24 Z" fill="#FFFFFF" stroke="#DCEBFF" stroke-width="2"/>'
+   +'<ellipse cx="36" cy="30" rx="13" ry="8" fill="#EAF4FF" transform="rotate(-18 36 30)"/>'
+   +'<ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#FFC7D6" opacity=".85"/>'
+   +'<ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#FFC7D6" opacity=".85"/>'
+   +'<g class="mochiEyes"><ellipse cx="38" cy="50" rx="6.5" ry="8.5" fill="#fff"/><ellipse cx="62" cy="50" rx="6.5" ry="8.5" fill="#fff"/>'
+   +'<g class="mochiPupil"><circle cx="38" cy="51" r="4.6" fill="#1B2430"/><circle cx="62" cy="51" r="4.6" fill="#1B2430"/>'
+   +'<circle cx="39.6" cy="49" r="1.6" fill="#fff"/><circle cx="63.6" cy="49" r="1.6" fill="#fff"/></g>'
+   +'<g class="mochiLid"><ellipse cx="38" cy="50" rx="7" ry="9" fill="#fff"/><ellipse cx="62" cy="50" rx="7" ry="9" fill="#fff"/></g></g>'
+   +'<path class="mochiMouth" d="M44 66 Q50 71 56 66" fill="none" stroke="#1B2430" stroke-width="2.6" stroke-linecap="round"/>'
+   +'</g></svg>';
+  }
+  var btn=document.createElement("button");
+  btn.id="mjbMochiBtn";btn.type="button";
+  btn.innerHTML='<span class="mochiWrap">'+mochiSVG()+'</span><span>MOCHI AI</span>';
+  document.body.appendChild(btn);
+
+  var page=document.createElement("div");
+  page.id="mjbMochiPage";
+  page.innerHTML=
+   '<div style="background:#0B3D91;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px">'
+   +'<button id="mjbMochiBack" style="background:rgba(255,255,255,.16);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:19px;font-weight:900">&#8592;</button>'
+   +'<div class="mochiWrap" id="mjbMochiHead" style="width:52px;height:52px">'+mochiSVG()+'</div>'
+   +'<div><div style="font-weight:900;font-size:17px">MOCHI AI</div>'
+   +'<div style="font-size:12px;opacity:.85">Asisten MJB SHOP.ID &bull; online</div></div></div>'
+   +'<div id="mjbMochiChat" style="flex:1;overflow:auto;padding:14px"></div>'
+   +'<div style="background:#fff;padding:10px;display:flex;gap:8px;align-items:center;border-top:1px solid #E5E7EB">'
+   +'<input id="mjbMochiInput" placeholder="Tulis pesan untuk MOCHI..." style="flex:1;padding:13px 15px;border:1px solid #D1D5DB;border-radius:999px;font-size:14px;outline:none">'
+   +'<button id="mjbMochiSend" style="width:46px;height:46px;flex:none;border:0;border-radius:50%;background:#1565D8;color:#fff;font-size:19px;font-weight:900">&#10148;</button>'
+   +'</div>';
+  document.body.appendChild(page);
+
+  var chat=page.querySelector("#mjbMochiChat");
+  var input=page.querySelector("#mjbMochiInput");
+  var head=page.querySelector("#mjbMochiHead");
+  var sudahSapa=false;
+
+  function ekspresi(nama){
+   var pupil=head.querySelector(".mochiPupil");
+   var mulut=head.querySelector(".mochiMouth");
+   head.classList.remove("mochiThink","mochiHappy");
+   var geser="translate(0,0)",d="M44 66 Q50 71 56 66";
+   if(nama==="mikir"){geser="translate(2px,-3px)";d="M45 68 Q50 65 55 68";head.classList.add("mochiThink")}
+   if(nama==="senang"){d="M43 65 Q50 74 57 65";head.classList.add("mochiHappy")}
+   if(nama==="kaget"){d="M47 66 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0";head.classList.add("mochiHappy")}
+   if(nama==="sedih"){geser="translate(0,2px)";d="M44 70 Q50 65 56 70"}
+   if(pupil)pupil.style.transform=geser;
+   if(mulut)mulut.setAttribute("d",d);
+  }
+  /* mata lirik-lirik pas diem */
+  setInterval(function(){
+   if(page.classList.contains("open"))return;
+   var p=btn.querySelector(".mochiPupil");if(!p)return;
+   var arah=[[0,0],[-2.4,0],[2.4,0],[0,-2.4],[1.8,-1.8],[-1.8,1.4]];
+   var a=arah[Math.floor(Math.random()*arah.length)];
+   p.style.transform="translate("+a[0]+"px,"+a[1]+"px)";
+  },2600);
+
+  function tambah(teks,siapa){
+   var d=document.createElement("div");
+   d.className="mochiMsg "+siapa;d.textContent=teks;
+   chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+   return d;
+  }
+  function rp(n){return "Rp"+Number(n||0).toLocaleString("id-ID")}
+  function daftarProduk(){
+   try{return (typeof products!=="undefined"&&products)?products:[]}catch(e){return[]}
+  }
+  function jawab(q){
+   var t=" "+q.toLowerCase()+" ";
+   var ps=daftarProduk().filter(function(p){return p.active!==false});
+   if(/halo|hai|hei|assalamu|permisi|pagi|siang|sore|malam/.test(t))
+    return {e:"senang",s:"Halo, selamat datang di MJB SHOP.ID. Saya MOCHI, asisten toko ini. Silakan tanya apa saja, misalnya harga nada, cara bayar, atau produk yang tersedia."};
+   if(/terima kasih|makasih|thanks/.test(t))
+    return {e:"senang",s:"Sama-sama, senang bisa membantu. Kalau masih ada yang ingin ditanyakan, silakan saja ya."};
+   if(/cara (beli|order|pesan)|gimana (beli|order)|beli gimana|checkout/.test(t))
+    return {e:"senang",s:"Cara belinya mudah:\n1. Pilih nada yang diinginkan, lalu tekan + Keranjang.\n2. Buka keranjang, isi nama dan nomor WhatsApp.\n3. Tekan Checkout & Bayar.\n4. Bayar lewat QRIS atau Nomor DANA, lalu upload bukti transaksinya.\n5. Setelah terverifikasi, produknya bisa diunduh."};
+   if(/bayar|pembayaran|qris|dana|transfer|metode/.test(t))
+    return {e:"senang",s:"Pembayaran bisa lewat QRIS (nominalnya muncul otomatis) atau transfer ke Nomor DANA 083162705584. Di halaman pembayaran ada tombol Metode Lain untuk memilihnya. Semua e-wallet dan bank yang bisa scan QRIS diterima."};
+   if(/gratis|free/.test(t))
+    return {e:"senang",s:"Produk Free hanya dibuka 5 minggu sekali, setiap hari Rabu pukul 07.00 sampai 18.00 WIB. Di luar jadwal itu tab Free menampilkan hitung mundur menuju pembukaan berikutnya."};
+   if(/jam|buka|tutup|operasional/.test(t))
+    return {e:"senang",s:"Toko buka setiap hari pukul 05.00 sampai 22.00 WIB. Di luar jam itu produk disembunyikan dan pembelian ditutup sementara."};
+   if(/download|unduh|file|kirim/.test(t))
+    return {e:"senang",s:"Setelah pembayaran terverifikasi, file produk bisa diunduh langsung dari halaman pesanan. Setiap produk hanya dapat diunduh 1x, jadi pastikan koneksinya lancar ya."};
+   if(/kendala|masalah|error|gagal|tidak bisa|nggak bisa|ga bisa|gabisa|stuck|macet/.test(t))
+    return {e:"sedih",s:"Mohon maaf atas kendalanya. Boleh diceritakan kendalanya di bagian apa? Misalnya pembayaran tidak bisa, bukti transaksi ditolak, atau file tidak bisa diunduh. Nanti saya bantu carikan solusinya di sini."};
+   if(/bukti.*(ditolak|gagal|tidak)|ditolak/.test(t))
+    return {e:"sedih",s:"Mohon maaf buktinya ditolak. Pastikan screenshot-nya jelas, ada tulisan transaksi berhasil, nama toko MJB SHOP, dan nominalnya sama persis dengan total belanja. Semua metode pembayaran diterima, mau QRIS atau Nomor DANA. Silakan upload ulang ya."};
+   if(/tidak muncul|belum masuk|belum kebuka|tidak kebuka|terkunci|kunci/.test(t))
+    return {e:"sedih",s:"Mohon maaf ya. Kalau produknya masih terkunci, biasanya bukti transaksinya belum terverifikasi. Pastikan bukti sudah diupload di halaman pembayaran dan nominalnya sesuai. Kalau sudah, silakan tunggu sebentar lalu buka lagi halaman pesanan."};
+   if(/admin|whatsapp|\bwa\b|hubungi|kontak/.test(t))
+    return {e:"senang",s:"Admin bisa dihubungi melalui WhatsApp di nomor 089502427528. Silakan chat admin kalau ada kendala dengan pesanan ya."};
+   if(/diskon|promo|flash sale|murah/.test(t))
+    return {e:"senang",s:"Promo flash sale diskon 20% berlaku pada tanggal merah dan hari spesial, kecuali Sabtu dan Minggu. Produk yang sedang diskon bisa dilihat di tab Diskon."};
+   if(/harga|berapa|list|daftar|katalog|produk|nada apa|jual apa/.test(t)){
+    var berbayar=ps.filter(function(p){return !p.free});
+    if(!berbayar.length)return {e:"sedih",s:"Mohon maaf, daftar produknya sedang dimuat. Silakan coba lagi sebentar lagi ya."};
+    var contoh=berbayar.slice(0,6).map(function(p){return "- "+p.name+" : "+rp(p.price)}).join("\n");
+    return {e:"senang",s:"Di toko ini tersedia "+berbayar.length+" produk nada basuri format MIDI & FLM. Contohnya:\n"+contoh+"\nHarga umumnya Rp10.000 per nada. Silakan sebut nama nada yang dicari, nanti saya carikan."};
+   }
+   if(/midi.*flm|flm.*midi|beda|perbedaan|format/.test(t))
+    return {e:"senang",s:"Produk nada di toko ini formatnya MIDI & FLM. MIDI untuk modul basuri / aplikasi nada, FLM untuk dibuka di FL Studio Mobile. Satu pembelian dapat kedua formatnya, jadi tinggal pilih sesuai kebutuhan."};
+   if(/basuri|telolet|klakson/.test(t))
+    return {e:"senang",s:"Nada basuri adalah nada klakson telolet yang disusun jadi lagu. Di toko ini ada banyak pilihan jumlah not, misalnya 12NOT, 24NOT, 36NOT, sampai 72NOT. Makin banyak not, makin panjang dan detail lagunya."};
+   if(/request|pesan lagu|custom|buatkan|bikin nada|lagu baru/.test(t))
+    return {e:"senang",s:"Untuk request nada lagu baru, silakan chat admin melalui WhatsApp 089502427528 ya. Sebutkan judul lagunya dan jumlah not yang diinginkan, nanti admin yang proses."};
+   if(/aman|terpercaya|penipuan|tipu|asli|resmi/.test(t))
+    return {e:"senang",s:"Toko ini akun resmi MJB SHOP.ID. Pembayaran lewat QRIS / DANA atas nama toko, dan file langsung bisa diunduh setelah bukti terverifikasi."};
+   if(/refund|uang kembali|batal|garansi/.test(t))
+    return {e:"sedih",s:"Mohon maaf, produk digital yang sudah diunduh tidak bisa dibatalkan. Tapi kalau file-nya bermasalah atau tidak bisa dibuka, silakan hubungi admin, nanti dibantu sampai bisa."};
+   if(/berapa lama|lama|proses|menunggu|kapan dikirim|dikirim/.test(t))
+    return {e:"senang",s:"Prosesnya cepat. Setelah bukti transaksi terverifikasi, file langsung terbuka dan bisa diunduh dari halaman pesanan, tidak perlu menunggu dikirim manual."};
+   if(/stok|habis|tersedia|ready/.test(t))
+    return {e:"senang",s:"Semua produk stoknya tidak terbatas, jadi selalu tersedia dan bisa dibeli kapan saja selama toko buka pukul 05.00 sampai 22.00 WIB."};
+   if(/voucher|kupon|kode promo/.test(t))
+    return {e:"senang",s:"Kalau punya kode voucher, masukkan kodenya di halaman keranjang sebelum checkout ya. Diskonnya langsung kepotong dari total belanja."};
+   if(/login|akun|daftar|register/.test(t))
+    return {e:"senang",s:"Pembeli tidak perlu login atau daftar akun. Cukup isi nama dan nomor WhatsApp saat checkout, itu saja."};
+   if(/salah transfer|kurang|lebih bayar|nominal salah/.test(t))
+    return {e:"sedih",s:"Mohon maaf atas kendalanya. Kalau nominal transfernya kurang atau salah, silakan hubungi admin melalui WhatsApp 089502427528 sambil kirim bukti transaksinya ya, nanti dibantu."};
+   if(/tidak bisa scan|gagal scan|qris.*(error|gagal|tidak)|scan/.test(t))
+    return {e:"sedih",s:"Mohon maaf QRIS-nya bermasalah. Coba scan ulang dengan cahaya yang cukup, atau pilih metode Nomor DANA 083162705584 lewat tombol Metode Lain di halaman pembayaran."};
+   if(/youtube|video|demo|contoh suara|dengar|preview/.test(t))
+    return {e:"senang",s:"Contoh suara nada bisa didengar langsung di halaman produk, ada tombol untuk mendengarkan nadanya terlebih dahulu. Video demo juga ada di YouTube MJB SHOP.ID."};
+   if(/rekomendasi|terlaris|viral|bagus|enak|favorit/.test(t)){
+    var vb=ps.filter(function(p){return !p.free}).slice(0,5);
+    return {e:"senang",s:"Ini beberapa nada yang bisa dicoba:\n"+vb.map(function(p){return "- "+p.name+" : "+rp(p.price)}).join("\n")+"\nTekan produknya untuk mendengarkan contoh suaranya dulu sebelum beli."};
+   }
+   if(/termurah|paling murah/.test(t)){
+    var murah=ps.filter(function(p){return !p.free}).sort(function(a,b){return (a.price||0)-(b.price||0)})[0];
+    return murah?{e:"senang",s:"Yang paling murah saat ini "+murah.name+" seharga "+rp(murah.price)+"."}:{e:"sedih",s:"Mohon maaf, daftar produknya sedang dimuat."};
+   }
+   if(/termahal|paling mahal/.test(t)){
+    var mahal=ps.filter(function(p){return !p.free}).sort(function(a,b){return (b.price||0)-(a.price||0)})[0];
+    return mahal?{e:"senang",s:"Yang paling mahal saat ini "+mahal.name+" seharga "+rp(mahal.price)+"."}:{e:"sedih",s:"Mohon maaf, daftar produknya sedang dimuat."};
+   }
+   if(/terbaru|baru|update/.test(t)){
+    var baru=ps.filter(function(p){return !p.free}).slice(-5).reverse();
+    return {e:"senang",s:"Produk terbaru di toko ini:\n"+baru.map(function(p){return "- "+p.name+" : "+rp(p.price)}).join("\n")};
+   }
+   if(/umur|berapa tahun|makan|laper|lapar|tidur|ngantuk/.test(t))
+    return {e:"senang",s:"Saya MOCHI, gumpalan kecil asisten toko ini. Saya tidak makan dan tidak tidur, tugas saya menemani dan membantu pembeli di sini."};
+   if(/sedih|capek|lelah|galau|marah|kesal|emosi/.test(t))
+    return {e:"sedih",s:"Mohon maaf ya kalau lagi tidak enak perasaan. Semoga cepat membaik. Kalau ada yang bisa saya bantu seputar toko ini, silakan bilang saja."};
+   if(/lucu|imut|gemas|gemes|cantik|ganteng/.test(t))
+    return {e:"senang",s:"Terima kasih, saya jadi malu. Saya MOCHI, gumpalan asisten MJB SHOP.ID."};
+   if(/oke|ok|siap|baik|iya|yaudah|lanjut/.test(t))
+    return {e:"senang",s:"Siap. Silakan tanya lagi kalau masih ada yang ingin diketahui ya."};
+   /* cari produk dari kata kunci */
+   var kata=t.replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>2});
+   var ketemu=ps.filter(function(p){
+    var nama=(p.name||"").toLowerCase();
+    return kata.some(function(w){return nama.indexOf(w)>=0});
+   }).slice(0,5);
+   if(ketemu.length){
+    return {e:"senang",s:"Ini yang saya temukan:\n"+ketemu.map(function(p){
+     return "- "+p.name+" : "+(p.free?"FREE":rp(p.price));
+    }).join("\n")+"\nSilakan tekan produknya di halaman toko untuk melihat detail dan membelinya."};
+   }
+   if(/siapa|nama kamu|mochi/.test(t))
+    return {e:"senang",s:"Nama saya MOCHI, asisten MJB SHOP.ID. Saya siap membantu seputar produk, harga, dan cara pembelian di toko ini."};
+   return {e:"sedih",s:"Mohon maaf, untuk pertanyaan tersebut saya belum bisa menjawabnya di sini. Silakan tanya seputar produk, harga, cara bayar, atau produk Free. Kalau masih perlu bantuan, admin siap membantu melalui WhatsApp 089502427528 ya."};
+  }
+  function kirim(){
+   var q=input.value.trim();if(!q)return;
+   input.value="";
+   tambah(q,"me");
+   ekspresi("mikir");
+   var tunggu=document.createElement("div");
+   tunggu.className="mochiMsg ai";
+   tunggu.innerHTML='<span class="mochiDots"><span></span><span></span><span></span></span>';
+   chat.appendChild(tunggu);chat.scrollTop=chat.scrollHeight;
+   setTimeout(function(){
+    var j=jawab(q);
+    tunggu.textContent=j.s;
+    ekspresi(j.e);
+    chat.scrollTop=chat.scrollHeight;
+    setTimeout(function(){ekspresi("biasa")},2600);
+   },1100+Math.random()*700);
+  }
+  btn.onclick=function(){
+   page.classList.add("open");
+   if(!sudahSapa){
+    sudahSapa=true;ekspresi("senang");
+    tambah("Halo, saya MOCHI, asisten MJB SHOP.ID. Silakan tanya apa saja seputar produk, harga, dan cara pembelian ya.","ai");
+    setTimeout(function(){ekspresi("biasa")},2600);
+   }
+   setTimeout(function(){input.focus()},250);
+  };
+  page.querySelector("#mjbMochiBack").onclick=function(){page.classList.remove("open")};
+  page.querySelector("#mjbMochiSend").onclick=kirim;
+  input.addEventListener("keydown",function(e){if(e.key==="Enter")kirim()});
+  input.addEventListener("input",function(){
+   var p=head.querySelector(".mochiPupil");
+   if(p)p.style.transform="translate(0,2.4px)";
+  });
+  page.querySelector("#mjbMochiFoto").addEventListener("change",function(){
+   var f=this.files[0];if(!f)return;
+   var url=URL.createObjectURL(f);
+   var d=document.createElement("div");d.className="mochiMsg me";
+   d.innerHTML='<img src="'+url+'" style="max-width:200px;border-radius:12px;display:block">';
+   chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+   ekspresi("kaget");
+   var tunggu=document.createElement("div");tunggu.className="mochiMsg ai";
+   tunggu.innerHTML='<span class="mochiDots"><span></span><span></span><span></span></span>';
+   chat.appendChild(tunggu);chat.scrollTop=chat.scrollHeight;
+   setTimeout(function(){
+    tunggu.textContent="Fotonya sudah saya terima, terima kasih. Mohon maaf, saya belum bisa membaca isi foto secara langsung. Silakan tulis pertanyaannya, misalnya nama nada atau kendala pembayarannya, nanti saya bantu. Kalau fotonya bukti transaksi, silakan upload di halaman pembayaran ya.";
+    ekspresi("sedih");chat.scrollTop=chat.scrollHeight;
+    setTimeout(function(){ekspresi("biasa")},2600);
+   },1300);
+   this.value="";
+  });
+ }catch(e){}
+})();
+</script>
+
+<style>#mjbMochiBtn{display:none!important}.mjbButuhBantuan{background:#EFF6FF;color:#0B3D91;border:1.5px solid #93C5FD;border-radius:999px;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap}</style>
+<script id="mjbMochiPindah">
+(function(){try{
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ try{aiSoundOn=false}catch(e){}
+ var mochi=document.getElementById("mjbMochiBtn");
+ function bukaBantuan(){try{aiSoundOn=false}catch(e){} if(window.speechSynthesis)speechSynthesis.cancel(); if(window.openHelp)openHelp();}
+ function bukaMochi(){if(mochi)mochi.click();}
+ /* tombol MOCHI AI di halaman bantuan */
+ var help=document.querySelector("#mHelp .box");
+ if(help&&!document.getElementById("mjbMochiDiBantuan")){
+   var b=document.createElement("button");b.id="mjbMochiDiBantuan";b.type="button";
+   b.style.cssText="width:100%;padding:10px;border-radius:12px;border:0;background:#0B3D91;color:#fff;font-weight:900;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px";
+   b.innerHTML=(mochi?'<span class="mochiWrap" style="width:44px;height:44px;display:inline-block">'+mochi.querySelector("svg").outerHTML+'</span>':'')+'<span>Mochi Siap Membantu Anda</span>';
+   b.onclick=bukaMochi;
+   var wa=document.getElementById("btnHelpWA");
+   if(wa)help.insertBefore(b,wa);else help.appendChild(b);
+ }
+ /* tombol Butuh bantuan? di halaman utama deket logo tengah */
+ var logo=document.getElementById("btnFreeFilter");
+ if(logo&&!document.getElementById("mjbBantuanUtama")){
+   var u=document.createElement("button");u.id="mjbBantuanUtama";u.type="button";u.className="mjbButuhBantuan";u.textContent="Butuh bantuan?";
+   u.onclick=bukaBantuan;
+   logo.parentNode.insertBefore(u,logo.nextSibling);
+ }
+ /* tombol Butuh bantuan? di pembayaran */
+ var pay=document.querySelector("#mPay .box");
+ if(pay&&!document.getElementById("mjbBantuanBayar")){
+   var p=document.createElement("button");p.id="mjbBantuanBayar";p.type="button";p.className="mjbButuhBantuan";
+   p.style.cssText="display:block;margin:8px auto";p.textContent="Butuh bantuan?";
+   p.onclick=bukaBantuan;
+   var h=pay.querySelector("h3");
+   if(h)h.parentNode.insertBefore(p,h.nextSibling);else pay.insertBefore(p,pay.firstChild);
+ }
+}catch(e){}})();
 </script>
 </body></html>
